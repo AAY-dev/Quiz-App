@@ -1,7 +1,6 @@
 from random import choice , shuffle
 
 #quiz simple data base
-
 quiz = {
 "1.  What does CPU stand for?": [
 "A. Central Process Unit",
@@ -159,29 +158,32 @@ answers = [
 #main functionality 
 def askForLevel():
     global n
-
-    level = input(" Pick the Level : easy( 5 quiz ) / medium( 10 quiz ) / hard( 20 quiz ) : ")
-    while ( level.lower() not in ["easy" , "medium" , "hard"] ):
-        level = input(" Pick the Level : easy( 5 quiz ) / medium( 10 quiz ) / hard( 20 quiz ) : ")
-
+    
+    print("-------------------- Pick the Level ------------------------------")
+    level = input(" Pick the Level : \n 1- easy \n 2- medium \n 3- hard \n choice : ")
+    while ( level.lower() not in ["easy" , "medium" , "hard" , "1" , "2" , "3"] ):
+        level = input(" Pick the Level : \n 1- easy \n 2- medium \n 3- hard \n choice : ")
+    print("------------------------------------------------------------------")
+    
+    
     if level == "easy":
         n = 5
     elif level == "medium":
         n = 10
     else:
         n = 20
-
-
+    print()
+    
 def game():
     score = 0
     for i in range(n):
-        print("-----------------------------------------------------------------")
+        print("-------------------- Start the Quiz ------------------------------")
         randomQuiz = choice(list(quiz.keys()))
         while ( randomQuiz in list(oldQuiz.keys()) ):
             randomQuiz = choice(list(quiz.keys()))
             
         oldQuiz[randomQuiz] = quiz[randomQuiz]
-        print( randomQuiz )
+        print( "- " + randomQuiz[ randomQuiz.find(".")+2 : ] )
         print()
         for option in quiz[randomQuiz]:
             print( option )
@@ -198,7 +200,7 @@ def game():
         else:
             print("False")
 
-        print("-----------------------------------------------------------------")
+        print("------------------------------------------------------------------")
         print()
 
     if ( score >= n//2 and score < n  ):
